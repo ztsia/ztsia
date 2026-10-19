@@ -1,6 +1,12 @@
 # Portfolio redesign: handoff
 
-State as of 12 Oct 2026 (round 2). Branch `claude/trusting-lamport-9qc5q6`, PR ztsia/ztsia#4 (open, Vercel preview builds from it).
+State as of 19 Oct 2026, end of round 2. Branch `claude/trusting-lamport-9qc5q6`, PR ztsia/ztsia#4 (open, Vercel preview builds from it). Working tree clean, last commit `7ef28e2`.
+
+## Start here (next session)
+
+- The owner reviewed round 2 on their phone. All the bugs they reported are fixed, and they're happy with the direction.
+- **They're bringing a list of updates to the next session. Ask for it before changing anything.** Don't start new refinement work on your own.
+- Round 2 used read-only clones of `ztsia/zetix`, `fyp-web-frontend`, `fyp-ai-service` and `outdoor-game-manager-app` for real material. A new container won't have them; re-add them with `add_repo` if you need source material.
 
 ## What the owner wants
 
@@ -31,7 +37,15 @@ The owner's verdict on round 1 was "more alive, but just colours and some intera
 
 Worlds: palettes now apply to any `[data-world]` element, not only `<html>`. Sections paint themselves with `.world-paint`, which is what lets transitions wipe between worlds. `worldTrigger()` in `components/world.tsx` still mirrors the current world onto `<html>` for dialogs. There's a new `ink` world (the shell inverted) for the index.
 
-Assets: `public/scenes/zetix-*.webp`, converted from `zetix/docs/screenshots`.
+Assets: `public/scenes/zetix-ticket-dark.webp`, converted from `zetix/docs/screenshots`.
+
+Later in round 2 (after the owner's phone review):
+
+- **Mock screens scale to fit:** the Zetix phone (300×634) renders inside `<Fit>` (`components/scenes/fit.tsx`), so on short phone stages it scales down whole instead of overflowing. The study app window is 4:5 on phones and 4:3 from `md`. On phones the notes stack above the concept graph.
+- **Compact mobile scene header:** on phones the scene header is one line ("01 / 03 Zetix … Skip ↓"), and the captions box is a fixed 12.75rem.
+- **Project registry:** `lib/projects.ts` is the single project list. See "Adding a project".
+- **Skipping:** a jump menu, skip links and a résumé nav link. See "Getting around fast".
+- **Folio:** it reads the current chapter from the scroll position on every update, so a jump straight past a section can't leave it stale.
 
 ## Getting around fast
 
@@ -64,7 +78,7 @@ Reordering projects is reordering `PROJECTS`. Passages take their `from` world f
 
 - The case-study page is still only restyled. A Flip or page transition from the study scene into it would fit.
 - About is quiet: just the word fill plus the timeline. It could pin and stack the timeline as index cards.
-- Scenes are long (about 4.7 viewports each on desktop). Consider a "skip to demo" link in each scene header if visitors find them slow.
+- Scenes are long (about 4.7 viewports each on desktop). The skip links and jump menu help; shorter pins are an option if they still feel slow.
 
 ## Gotchas learned the hard way
 
@@ -80,7 +94,9 @@ Reordering projects is reordering `PROJECTS`. Passages take their `from` world f
 10. **World and chapter triggers use `refreshPriority: -1`** so they're computed after every pin, whatever order components mounted in.
 11. **Tailwind v4 `scale-*` / `translate-*` use the CSS `scale` / `translate` properties**, which stack with GSAP's `transform`. Don't put them on elements GSAP transforms.
 12. **Layout-level components mount before the streamed page.** Anything that reads page sections (the folio) lives in `app/page.tsx`.
-13. **Dev only:** `window.ScrollTrigger` is exposed (`lib/gsap.ts`) so Playwright can read pin positions.
+13. **SVG `vector-effect="non-scaling-stroke"` breaks `pathLength` dashes** in Chromium: lines drawn on with dash offsets render as broken segments. Use plain strokes.
+14. **Mock screens go in `<Fit>`.** Text in fixed pixels inside a box sized in percentages spills out on phones.
+15. **Dev only:** `window.ScrollTrigger` is exposed (`lib/gsap.ts`) so Playwright can read pin positions.
 
 ## How to verify
 
@@ -90,6 +106,7 @@ Reordering projects is reordering `PROJECTS`. Passages take their `from` world f
 
 ## Open items
 
-- Outdoor event demo access codes are placeholders (`GREEN_SECRET` etc.) in `components/work.tsx`.
+- The outdoor event's demo access codes are placeholders (`GREEN_SECRET` etc.) in `components/playground.tsx` (`CAMP_ACCESS_CODES`).
+- The PR is still open. Merging is the owner's call.
 - The case-study page is only restyled, not redesigned.
 - `.claude/skills/` holds frontend-design, design-taste-frontend, redesign-existing-projects and the official gsap-* skills (see `SOURCES.md`).
