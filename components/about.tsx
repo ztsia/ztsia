@@ -6,7 +6,7 @@ import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap"
 const TIMELINE = [
   {
     when: "Now",
-    role: "Software Engineer, Mode Fair",
+    role: "Software Engineer, eAuto",
     note: "Backend services in Kotlin and Spring Boot, within an AI-native engineering workflow.",
   },
   {

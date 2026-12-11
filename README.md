@@ -3,7 +3,7 @@
 Backend services in Kotlin and Spring Boot. LangGraph agents, RAG pipelines, and the
 infrastructure behind them.
 
-**Software Engineer @ Mode Fair**
+**Software Engineer @ eAuto**
 
 ---
 
