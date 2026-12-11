@@ -219,7 +219,7 @@ export function Hero() {
         <div data-hero-rule className="h-0.5 w-full bg-w-fg" />
         <div data-hero-sub className="mt-5 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <p className="max-w-[46ch] text-lg leading-snug text-w-soft md:text-xl">
-            Software engineer at Mode Fair. Backend services in Kotlin and Spring Boot, LangGraph
+            Software engineer at eAuto. Backend services in Kotlin and Spring Boot, LangGraph
             agents, and the infrastructure behind them.
           </p>
           <div className="flex flex-wrap gap-3">

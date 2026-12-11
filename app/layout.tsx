@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 const description =
-  "Software engineer at Mode Fair. Backend services in Kotlin and Spring Boot, LangGraph agents, RAG pipelines, and the infrastructure behind them."
+  "Software engineer at eAuto. Backend services in Kotlin and Spring Boot, LangGraph agents, RAG pipelines, and the infrastructure behind them."
 
 export const metadata: Metadata = {
   title: "Sia Zhong Tai, Software Engineer",
